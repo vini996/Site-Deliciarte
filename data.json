@@ -1,0 +1,59 @@
+{
+    "articles": [
+        {
+            "title": "Bem-vinda à Deliciarte",
+            "content": "Aqui, unimos sabor e arte para transformar seus momentos especiais em doces memórias. Nossa paixão é criar delícias que encantam os olhos e o paladar, utilizando sempre ingredientes frescos e selecionados. Cada bolo e cada doce é feito com muito carinho, pensando em tornar sua celebração inesquecível."
+        },
+        {
+            "title": "Nosso Diferencial: Qualidade e Sabor",
+            "content": "Acreditamos que um doce especial começa com ingredientes de primeira. Utilizamos chocolate nobre, frutas frescas e produtos de alta qualidade em todas as nossas receitas. O resultado é um sabor autêntico e uma experiência única para você e seus convidados. <strong>Qualidade é o nosso principal ingrediente.</strong>"
+        },
+        {
+            "title": "Cardápio para Todos os Eventos",
+            "content": "Seja para um aniversário, casamento, chá de bebê, coffee break ou evento corporativo, temos a opção perfeita. Nosso cardápio é extenso e inclui receitas para todos os gostos e ocasiões! Personalizamos tudo para combinar com a sua festa!"
+        },
+        {
+            "title": "Como Encomendar em Salvador",
+            "content": "Garantir nossas delícias é muito simples! Atendemos exclusivamente por encomenda em <strong>Salvador, BA</strong>. <br><strong>1. Contato:</strong> Fale conosco pelo WhatsApp ou Instagram. <br><strong>2. Orçamento:</strong> Conte-nos sobre seu evento e montaremos um orçamento personalizado. <br><strong>3. Agendamento:</strong> Com tudo certo, agendamos a produção e entrega. <br>Planeje com antecedência para garantir sua data!"
+        }
+    ],
+    "gallery": [
+        {
+            "src": "imagens/bolo5.png"
+        },
+        {
+            "src": "imagens/sobremesas.png"  
+        },
+        {
+            "src": "imagens/bolo-de-pote.png"   
+        },
+        
+        {
+            "src": "imagens/bolo-de-pote2.png"
+        },
+        {
+            "src": "imagens/fatia-bolo.png"
+        },
+        {
+            "src": "imagens/sobremesas2.png"
+        },
+        {
+            "src": "imagens/ovo-pascoa.png"
+        },
+        {
+            "src": "imagens/bolo2.png"
+        },
+        {
+            "src": "imagens/bolo3.png"
+        },
+        {
+            "src": "imagens/bolo4.png"
+        },
+        {
+            "src": "imagens/bolo-chocolate.png"
+        },
+        {
+            "src": "imagens/bolo6.png"
+        }
+    ]
+}

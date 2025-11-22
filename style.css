@@ -1,0 +1,541 @@
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap'); /* Fonte caligrafia elegante */
+
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-color: #ff9dfa;
+    --main-bg-color: #f873d0;
+    --text-color: #ffffff;
+    --placeholder-color: #f2d9e6;
+    --hover-color: #bf438f;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding-bottom: 100px; /* Espaço para o footer maior */
+    background: var(--bg-color);
+    font-family: "Quicksand", sans-serif;
+}
+
+.container {
+    width: 90%;
+    height: 98vh;
+    max-width: 2200px;
+    margin: 1rem 0;
+    background-color: var(--main-bg-color);
+    border-radius: 40px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    opacity: 0;
+    animation: fadeInContainer 1.2s ease-out forwards;
+}
+
+/* NOVO: Wrapper para dividir conteúdo em duas colunas */
+.content-wrapper {
+    display: flex;
+    gap: 2rem;
+    height: 100%;
+    padding: 2rem;
+    overflow: hidden;
+}
+
+header {
+    max-width: 100%;
+    margin: 0;
+    padding: 1.5rem 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(135deg, #d946a6 0%, #bf438f 100%);
+    z-index: 10;
+    gap: 2rem;
+    opacity: 0;
+    animation: fadeInContainer 1s ease-out forwards;
+    border-bottom: 3px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Nome Deliciarte no centro */
+.header-title {
+    font-family: 'Great Vibes', cursive;
+    font-size: 4rem;
+    color: var(--text-color);
+    text-align: center;
+    flex: 1;
+    margin: 0;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    letter-spacing: 2px;
+    animation: fadeInTitle 1.2s ease-out forwards;
+}
+
+@keyframes fadeInTitle {
+    from { 
+        opacity: 0; 
+        transform: translateY(-10px);
+    }
+    to { 
+        opacity: 1; 
+        transform: translateY(0);
+    }
+}
+
+.logo {
+    max-height: 120px;
+    width: auto;
+    object-fit: contain;
+    border-radius: 50%;
+    margin-left: 0;
+    margin-right: 0;
+    transition: transform 0.3s ease;
+    order: -1; /* Logo fica à esquerda */
+}
+
+.logo:hover {
+    transform: scale(1.05);
+}
+
+.search-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    flex: 0 0 auto;
+    max-width: 650px;
+    order: 1; /* Search-bar fica à direita */
+}
+
+.search-bar input {
+    width: 100%;
+    max-width: 500px; /* Aumentado de 360px para 500px */
+    padding: 0.6rem 1.2rem;
+    border-radius: 1.5rem;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    font-family: inherit;
+    font-size: 1.5rem;
+    transition: all 0.3s ease;
+    color: var(--text-color);
+}
+
+.search-bar input::placeholder {
+    font-size: 1.2rem;
+    font-weight: 300;
+    color: var(--placeholder-color);
+}
+
+.search-bar input:focus {
+    outline: none;
+    border-color: rgba(255, 255, 255, 0.9);
+    background: rgba(255, 255, 255, 0.25);
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+}
+
+#iniciarbusca {
+    padding: 0.6rem 2rem;
+    border-radius: 1.5rem;
+    border: 2px solid rgba(255, 255, 255, 0.7);
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 1.1rem;
+    white-space: nowrap;
+    transition: all 0.3s ease;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    color: var(--text-color);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+#iniciarbusca:hover {
+    background: rgba(255, 255, 255, 0.35);
+    border-color: rgba(255, 255, 255, 1);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+#iniciarbusca:active {
+    transform: scale(0.98);
+}
+
+/* COLUNA ESQUERDA: Texto */
+main {
+    flex: 1;
+    padding: 0 1rem 2rem 1rem;
+    overflow-y: auto;
+    background-color: transparent;
+}
+
+/* Estilização da scrollbar */
+main::-webkit-scrollbar {
+    width: 8px;
+}
+
+main::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+}
+
+main::-webkit-scrollbar-thumb {
+    background: var(--hover-color);
+    border-radius: 10px;
+}
+
+article {
+    background: none;
+    border-radius: 0;
+    padding: 0;
+    margin-bottom: 2rem;
+    box-shadow: none;
+}
+
+main h2, main h3, main p {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.is-visible {
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+}
+
+main h2 {
+    font-family: 'Dancing Script', cursive;
+    margin-top: 0;
+    font-weight: 600;
+    font-size: 3.5rem;
+    margin-bottom: 0.5rem;
+    color: var(--text-color);
+}
+
+main h3 {
+    font-family: 'Dancing Script', cursive;
+    font-weight: 600;
+    font-size: 2.8rem;
+    color: var(--text-color);
+    margin-top: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+main p {
+    margin: 0.5rem 0;
+    line-height: 1.6;
+    font-size: 1.3rem;
+    color: var(--text-color);
+}
+
+main p strong {
+    color: var(--text-color);
+    font-weight: 600;
+}
+
+main a {
+    color: var(--text-color);
+    text-decoration: none;
+    font-weight: 600;
+    border-bottom: 1px dotted var(--text-color);
+}
+
+main a:hover {
+    text-decoration: underline;
+}
+
+/* COLUNA DIREITA: Carrossel */
+#gallery-container {
+    flex: 0 0 450px;
+    padding: 0;
+    margin: 0;
+    position: sticky;
+    top: 0;
+    height: calc(100vh - 250px);
+    display: flex;
+    flex-direction: column;
+}
+
+#gallery-container h2 {
+    font-family: 'Dancing Script', cursive;
+    text-align: center;
+    font-size: 2.5rem;
+    color: var(--text-color);
+    margin-bottom: 1.5rem;
+    opacity: 1 !important;
+    transform: none !important;
+    background: var(--hover-color);
+    padding: 0.5rem 1.5rem;
+    border-radius: 20px;
+}
+
+.carousel-container {
+    flex: 1;
+    overflow: hidden;
+    position: relative;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.carousel-track {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    will-change: transform;
+}
+
+.carousel-item {
+    flex-shrink: 0;
+    width: 100%;
+    height: 350px;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+    transition: transform 0.3s ease;
+}
+
+.carousel-item:hover {
+    transform: scale(1.02);
+}
+
+.carousel-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: linear-gradient(135deg, #d946a6 0%, #bf438f 100%);
+    color: var(--text-color);
+    padding: 1.5rem 3rem;
+    font-size: 1.3rem;
+    z-index: 20;
+    opacity: 0;
+    animation: fadeInFooter 0.8s 0.4s ease-out forwards;
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.15);
+    border-top: 3px solid rgba(255, 255, 255, 0.3);
+}
+
+.footer-content {
+    display: flex;
+    justify-content: center; /* Centraliza tudo */
+    align-items: center;
+    gap: 1.5rem;
+    max-width: 100%;
+    flex-wrap: wrap;
+}
+
+.footer-content span {
+    margin: 0;
+    font-size: 1.3rem;
+    font-weight: 500;
+    text-align: center; /* Centraliza o texto */
+}
+
+.footer-content strong {
+    font-weight: 700;
+    font-size: 1.4rem;
+}
+
+.footer a {
+    color: var(--text-color);
+    transition: transform 0.3s ease;
+    display: inline-block;
+}
+
+.footer-links {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    flex-shrink: 0; /* Não encolhe */
+}
+
+.footer-links img {
+    width: 36px;
+    height: 36px;
+    transition: all 0.3s ease;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+.footer-links a:hover img {
+    opacity: 0.8;
+    transform: scale(1.15);
+}
+
+/* Responsivo para footer */
+@media (max-width: 768px) {
+    .footer {
+        padding: 1rem;
+    }
+    
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 1rem;
+    }
+    
+    .footer-content span {
+        text-align: center;
+        font-size: 1rem;
+    }
+    
+    .footer-links img {
+        width: 28px;
+        height: 28px;
+    }
+}
+
+@keyframes fadeInContainer {
+    from { opacity: 0; transform: scale(0.98); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes fadeInFooter {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- RESPONSIVO --- */
+@media (max-width: 1024px) {
+    #gallery-container {
+        flex: 0 0 350px;
+    }
+    
+    .carousel-item {
+        height: 300px;
+    }
+}
+
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        padding: 1rem;
+        gap: 1rem;
+    }
+    
+    .header-title {
+        font-size: 3rem;
+        order: -1; /* Coloca o título em cima */
+    }
+    
+    .search-bar {
+        order: 0;
+        max-width: 100%;
+    }
+    
+    .logo {
+        max-height: 80px;
+        order: 1;
+    }
+    
+    .container {
+        width: 95%;
+        height: auto;
+        min-height: 95vh;
+        margin: 0;
+    }
+
+    .content-wrapper {
+        flex-direction: column;
+        padding: 1rem;
+        gap: 1rem;
+        overflow-y: auto;
+    }
+
+    main {
+        flex: none;
+        max-height: none;
+        overflow-y: visible;
+    }
+
+    #gallery-container {
+        flex: 0 0 400px;
+        position: relative;
+        height: 400px;
+    }
+
+    .search-bar {
+        max-width: 90%;
+        margin-right: 0.5rem;
+    }
+
+    .search-bar input {
+        max-width: 100%;
+        font-size: 0.95rem;
+    }
+
+    .logo {
+        max-height: 56px;
+        margin-left: 0;
+    }
+
+    .carousel-item {
+        height: 280px;
+    }
+
+    main h2 {
+        font-size: 2.5rem;
+    }
+
+    main h3 {
+        font-size: 2rem;
+    }
+
+    main p {
+        font-size: 1.1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    main h2 {
+        font-size: 2rem;
+    }
+
+    main h3 {
+        font-size: 1.6rem;
+    }
+
+    main p {
+        font-size: 1rem;
+    }
+
+    .search-bar input,
+    .search-bar input::placeholder {
+        font-size: 1rem;
+    }
+
+    .search-bar {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    #iniciarbusca {
+        margin-top: 0.5rem;
+    }
+
+    #gallery-container {
+        height: 350px;
+    }
+
+    .carousel-item {
+        height: 250px;
+    }
+
+    #gallery-container h2 {
+        font-size: 1.8rem;
+    }
+}
